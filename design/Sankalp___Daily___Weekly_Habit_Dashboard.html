@@ -1,0 +1,881 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sankalp — Student Habit &amp; Point Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5037421a37c3d169===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#9B2F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C2410C',
+        'light-on-primary-container': '#FFECE7',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#5BB8FE',
+        'light-on-secondary-container': '#00476E',
+        'light-tertiary': '#0051AF',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0069DE',
+        'light-on-tertiary-container': '#ECF0FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F5',
+        'light-on-background': '#1C1C1A',
+        'light-surface': '#FCF9F5',
+        'light-surface-dim': '#DCDAD6',
+        'light-surface-bright': '#FCF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EF',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E5E2DE',
+        'light-on-surface': '#1C1C1A',
+        'light-surface-variant': '#FFDBD0',
+        'light-on-surface-variant': '#59413A',
+        'light-outline': '#8D7168',
+        'light-outline-variant': '#E1BFB5',
+        'light-inverse-surface': '#31302E',
+        'light-inverse-on-surface': '#F3F0EC',
+        'light-inverse-primary': '#FFB59D',
+        'dark-primary': '#FFB59D',
+        'dark-on-primary': '#5D1800',
+        'dark-primary-container': '#C2410C',
+        'dark-on-primary-container': '#FFECE7',
+        'dark-secondary': '#93CCFF',
+        'dark-on-secondary': '#003351',
+        'dark-secondary-container': '#3198DC',
+        'dark-on-secondary-container': '#001221',
+        'dark-tertiary': '#ADC6FF',
+        'dark-on-tertiary': '#002E69',
+        'dark-tertiary-container': '#0069DE',
+        'dark-on-tertiary-container': '#ECF0FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131311',
+        'dark-on-background': '#E5E2DE',
+        'dark-surface': '#131311',
+        'dark-surface-dim': '#131311',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C1A',
+        'dark-surface-container': '#20201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DE',
+        'dark-surface-variant': '#59413A',
+        'dark-on-surface-variant': '#E1BFB5',
+        'dark-outline': '#A88A81',
+        'dark-outline-variant': '#59413A',
+        'dark-inverse-surface': '#E5E2DE',
+        'dark-inverse-on-surface': '#31302E',
+        'dark-inverse-primary': '#AC3400',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top App Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">bolt</span>
+          </div>
+          <div>
+            <h1 class="font-headline text-title-lg text-light-on-surface">Sankalp</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant">Student Habit &amp; Point Tracker</p>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-2 bg-light-surface-container-low p-1 rounded-md border border-light-outline-variant">
+          <a href="../habit-dashboard/HabitDashboard.html" aria-current="page" class="px-4 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">Dashboard</a>
+          <a href="../daily-checkin/DailyCheckin.html" class="px-4 py-1.5 rounded text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">Daily Check-in</a>
+          <a href="../upi-rewards/UpiRewards.html" class="px-4 py-1.5 rounded text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">UPI Rewards</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <!-- COMPONENT: chip-with-icon -->
+          <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">local_fire_department</span>
+            <span data-design-text-token="label-md" class="tabular-nums">5-Day Streak</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-6 flex flex-col gap-6">
+      <nav aria-label="Week day selector" class="flex flex-wrap items-center gap-2" id="day-chips">
+        <!-- Populated by JS with chip-filter components -->
+      </nav>
+      <!-- Top Score Hero Bar -->
+      <section aria-label="Daily score summary" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+        <!-- Net Score Card -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="md:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-4 h-full">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface-variant" id="selected-day-label" data-design-text-token="label-md">Thursday, Dec 17 — Today</span>
+              <h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Did you crush it today?</h2>
+            </div>
+            <div class="text-right">
+              <div class="font-mono text-display-lg text-light-primary tabular-nums" id="hero-net-score">+5</div>
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">out of 10 pts</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-light-outline-variant">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-mono text-mono-md tabular-nums" id="hero-earned">
+              +6 earned
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container font-mono text-mono-md tabular-nums" id="hero-penalty">
+              -1 penalty
+            </span>
+            <span class="font-body text-body-md text-light-on-surface-variant ml-auto" id="hero-verdict-pill">
+              Solid momentum
+            </span>
+          </div>
+        </article>
+
+        <!-- Study Focus Meter -->
+        <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="md:col-span-4 bg-light-surface-container-low rounded-md p-6 flex flex-col justify-between gap-4 h-full">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">menu_book</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Study Progress</h3>
+            </div>
+            <span class="font-mono text-mono-lg text-light-secondary tabular-nums" id="hero-study-hours">4h / 6h</span>
+          </div>
+          <div class="flex flex-col gap-2">
+            <div class="grid grid-cols-3 gap-2" id="study-bar-segments">
+              <div class="h-2.5 rounded-full bg-light-secondary"></div>
+              <div class="h-2.5 rounded-full bg-light-secondary"></div>
+              <div class="h-2.5 rounded-full bg-light-surface-container-highest"></div>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              +1 pt for every 2 hours of deep study (max +3 pts/day).
+            </p>
+          </div>
+        </article>
+
+        <!-- Weekly Total Card -->
+        <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="md:col-span-3 bg-light-surface-container-low rounded-md p-6 flex flex-col justify-between gap-4 h-full">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">7-Day Score</h3>
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">insights</span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span class="font-mono text-display-lg text-light-on-surface tabular-nums" id="weekly-total-score">34</span>
+            <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">/ 70 max</span>
+          </div>
+          <p class="font-body text-body-md text-on-success-container bg-success-container px-3 py-1 rounded-full self-start font-label text-label-md" id="weekly-status-badge" data-design-text-token="label-md">
+            Sahi ja rahe ho!
+          </p>
+        </article>
+      </section>
+
+      <!-- Split Action & Analytics Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- LEFT COLUMN: Daily Habit Logger (7 cols) -->
+        <section aria-label="Daily habit logger" class="lg:col-span-7 flex flex-col gap-6">
+          <!-- Positive Habits Card -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-5">
+            <header class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Daily Positive Habits</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tap a habit to record it for the selected day.</p>
+              </div>
+              <span class="font-mono text-mono-md text-on-success-container bg-success-container px-3 py-1 rounded-full tabular-nums" id="positive-subtotal">+6 pts</span>
+            </header>
+
+            <!-- Core Habit Toggles -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="core-habits-grid">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Study 2h-Block Stepper Row -->
+            <div class="bg-light-surface-container-low rounded-md p-4 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-md bg-light-secondary text-light-on-secondary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+                </div>
+                <div>
+                  <h3 class="font-body text-title-md text-light-on-surface">Study Sessions</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">+1 pt per 2 hours (up to +3 pts)</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <!-- COMPONENT: stepper-standard -->
+                <div role="group" aria-labelledby="stp-study-label" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="inline-flex items-center gap-2 bg-light-surface-container-lowest border border-light-outline-variant rounded px-2.5 py-1.5">
+                  <span id="stp-study-label" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">2h Blocks</span>
+                  <button type="button" id="study-dec" aria-label="Decrease study blocks" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container disabled:opacity-40 disabled:cursor-not-allowed">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+                  </button>
+                  <input type="number" id="study-blocks-input" inputmode="numeric" min="0" max="3" step="1" value="2" aria-label="2h Study Blocks" class="w-10 text-center bg-transparent border-0 p-0 font-mono text-mono-md text-light-on-surface tabular-nums focus:ring-0">
+                  <button type="button" id="study-inc" aria-label="Increase study blocks" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container disabled:opacity-40 disabled:cursor-not-allowed">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                  </button>
+                </div>
+                <span class="font-mono text-mono-md px-3 py-1 rounded-full bg-success-container text-on-success-container tabular-nums" id="study-pts-badge">+2 pts</span>
+              </div>
+            </div>
+
+            <!-- Custom "Whatever Habit" Section -->
+            <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-body text-title-md text-light-on-surface">Custom Habits (+1 pt each)</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Your personal bonus habits—reading, meditation, revision.</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2" id="custom-habits-list">
+                <!-- Populated by JS -->
+              </div>
+
+              <form id="add-custom-habit-form" class="flex flex-wrap items-center gap-2 mt-1">
+                <input type="text" id="custom-habit-input" placeholder="Add a habit (e.g. Revise notes 30m)" aria-label="New custom habit name" class="flex-1 min-w-[200px] rounded bg-light-surface-container-low border border-light-outline-variant px-3.5 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <!-- COMPONENT: button-with-icon -->
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-light-surface-variant text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary hover:text-light-on-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                  <span data-design-text-token="label-lg">Add Habit</span>
+                </button>
+              </form>
+            </div>
+          </article>
+
+          <!-- Negative Marking Card -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-5">
+            <header class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Negative Marking</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Honest deductions for excess screen time and self-control slips.</p>
+              </div>
+              <span class="font-mono text-mono-md text-light-on-error-container bg-light-error-container px-3 py-1 rounded-full tabular-nums" id="negative-subtotal">-1 pt</span>
+            </header>
+
+            <!-- Screen Time Tiered Penalty -->
+            <div class="bg-light-surface-container-low rounded-md p-4 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-md bg-light-error-container text-light-on-error-container flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">smartphone</span>
+                  </div>
+                  <div>
+                    <h3 class="font-body text-title-md text-light-on-surface">Non-Study Screen Time</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant">Safe up to 2h. Tiered penalty: -1 pt per extra hour/tier.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <div role="group" aria-labelledby="stp-screen-label" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="inline-flex items-center gap-2 bg-light-surface-container-lowest border border-light-outline-variant rounded px-2.5 py-1.5">
+                    <span id="stp-screen-label" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Hours</span>
+                    <button type="button" id="screen-dec" aria-label="Decrease screen time hours" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container disabled:opacity-40 disabled:cursor-not-allowed">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+                    </button>
+                    <input type="number" id="screen-hours-input" inputmode="numeric" min="0" max="12" step="1" value="3" aria-label="Screen time hours" class="w-10 text-center bg-transparent border-0 p-0 font-mono text-mono-md text-light-on-surface tabular-nums focus:ring-0">
+                    <button type="button" id="screen-inc" aria-label="Increase screen time hours" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-error text-light-on-error transition-colors duration-state-change ease-state-change hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                    </button>
+                  </div>
+                  <span class="font-mono text-mono-md px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container tabular-nums" id="screen-penalty-badge">-1 pt</span>
+                </div>
+              </div>
+
+              <!-- Tier Visual Guide -->
+              <div class="grid grid-cols-4 gap-2 text-center" id="screen-tiers">
+                <button type="button" data-tier="2" class="px-2 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface">
+                  ≤2h (0 pt)
+                </button>
+                <button type="button" data-tier="3" class="px-2 py-1.5 rounded bg-light-error-container border border-light-error font-label text-label-md text-light-on-error-container">
+                  2–4h (-1 pt)
+                </button>
+                <button type="button" data-tier="5" class="px-2 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface">
+                  4–6h (-2 pts)
+                </button>
+                <button type="button" data-tier="7" class="px-2 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface">
+                  6h+ (-3 pts)
+                </button>
+              </div>
+            </div>
+
+            <!-- Self-Control / Masturbation Slip (-1 pt) -->
+            <div role="button" tabindex="0" id="self-control-toggle" aria-pressed="false" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-center justify-between gap-4 cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-md bg-light-surface-container flex items-center justify-center text-light-on-surface-variant" id="self-control-icon-box">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shield</span>
+                </div>
+                <div>
+                  <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Self-Control Slip (Masturbation)</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Mark only if you slipped today. Stay honest with yourself.</p>
+                </div>
+              </div>
+              <span class="font-mono text-mono-md px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant tabular-nums" id="self-control-badge" data-design-text-token="mono-md">0 pts</span>
+            </div>
+
+            <!-- Action Footer -->
+            <footer class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-light-outline-variant">
+              <span class="font-body text-body-md text-light-on-surface-variant" id="save-feedback" role="status">
+                Changes update your weekly chart live.
+              </span>
+              <div class="flex items-center gap-3">
+                <!-- COMPONENT: button-secondary -->
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="reset-day-btn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+                  <span data-design-text-token="label-lg">Reset Day</span>
+                </button>
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="save-day-btn" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+                  <span data-design-text-token="label-lg">Log Today&#39;s Score</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+        </section>
+
+        <!-- RIGHT COLUMN: Weekly Analysis & Review (5 cols) -->
+        <aside aria-label="Weekly habit analysis" class="lg:col-span-5 flex flex-col gap-6">
+          <!-- Weekly Verdict Card -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-5">
+            <header class="flex items-start justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Weekly Review</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Dec 11 – Dec 17 • Sahi kiya ki nahi?</p>
+              </div>
+              <span class="font-mono text-mono-md px-3 py-1 rounded-full bg-success-container text-on-success-container tabular-nums" id="weekly-avg-badge">Avg +4.9/day</span>
+            </header>
+
+            <!-- Verdict Callout -->
+            <div class="bg-light-surface-container-low rounded-md p-4 flex items-start gap-3">
+              <span class="material-symbols-outlined text-headline-md text-light-primary mt-0.5" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-body text-title-md text-light-on-surface" id="verdict-headline">Strong week—5 of 7 days in the green</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" id="verdict-detail">
+                  Your study consistency is carrying your score. Watch Friday&#39;s screen time spike (-2 pts) to push past 40 pts next week.
+                </p>
+              </div>
+            </div>
+
+            <!-- 7-Day Net Score Bar Chart -->
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-label text-label-lg text-light-on-surface">Daily Net Points</h3>
+                <span class="font-label text-label-md text-light-on-surface-variant">Click a bar to inspect</span>
+              </div>
+              <div class="grid grid-cols-7 gap-2 items-end h-40 pt-4 pb-2 px-2 bg-light-surface-container-low rounded-md" id="weekly-bar-chart">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </article>
+
+          <!-- 7-Day Habit Consistency Matrix -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Habit Breakdown (7 Days)</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Spot which habits held steady and where you slipped.</p>
+              </div>
+            </header>
+
+            <div class="flex flex-col gap-3" id="habit-matrix">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Point Legend -->
+            <div class="pt-3 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-2 font-label text-label-md text-light-on-surface-variant">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-sm bg-success inline-block"></span> Done
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-sm bg-light-surface-container-highest inline-block"></span> Missed
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-sm bg-light-error inline-block"></span> Penalty
+              </span>
+            </div>
+          </article>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const CORE_HABITS = [
+        { id: 'wake', label: 'Wake Up Early', desc: 'Before 6:30 AM', pts: 1, icon: 'wb_sunny' },
+        { id: 'fresh', label: 'Fresh Up', desc: 'Morning routine', pts: 1, icon: 'water_drop' },
+        { id: 'gym', label: 'Gym / Workout', desc: '45m+ training', pts: 1, icon: 'fitness_center' },
+        { id: 'sleep', label: 'Jaldi Sona', desc: 'Sleep by 11:00 PM', pts: 1, icon: 'bedtime' },
+        { id: 'readNew', label: 'Reading Something New', desc: 'Article or new topic', pts: 1, icon: 'auto_stories' },
+        { id: 'bookRead', label: 'Book Reading', desc: '20+ pages daily', pts: 1, icon: 'menu_book' }
+      ];
+
+      const weekData = [
+        { key: 'mon', short: 'Mon', full: 'Monday, Dec 11', wake: true, fresh: true, gym: true, sleep: false, readNew: true, bookRead: true, studyBlocks: 2, screenHours: 2, slip: false, customDone: [] },
+        { key: 'tue', short: 'Tue', full: 'Tuesday, Dec 12', wake: true, fresh: true, gym: false, sleep: true, readNew: true, bookRead: true, studyBlocks: 3, screenHours: 1, slip: false, customDone: [] },
+        { key: 'wed', short: 'Wed', full: 'Wednesday, Dec 13', wake: false, fresh: true, gym: true, sleep: true, readNew: true, bookRead: false, studyBlocks: 2, screenHours: 3, slip: false, customDone: [] },
+        { key: 'thu', short: 'Thu', full: 'Thursday, Dec 14', wake: true, fresh: true, gym: true, sleep: true, readNew: true, bookRead: true, studyBlocks: 3, screenHours: 2, slip: false, customDone: [] },
+        { key: 'fri', short: 'Fri', full: 'Friday, Dec 15', wake: false, fresh: true, gym: false, sleep: false, readNew: false, bookRead: false, studyBlocks: 1, screenHours: 5, slip: true, customDone: [] },
+        { key: 'sat', short: 'Sat', full: 'Saturday, Dec 16', wake: true, fresh: true, gym: true, sleep: false, readNew: true, bookRead: true, studyBlocks: 2, screenHours: 3, slip: false, customDone: [] },
+        { key: 'sun', short: 'Today', full: 'Thursday, Dec 17 — Today', wake: true, fresh: true, gym: true, sleep: false, readNew: true, bookRead: true, studyBlocks: 2, screenHours: 3, slip: false, customDone: [] }
+      ];
+
+      let customHabits = [];
+
+      let selectedDayIdx = 6;
+
+      function calcStudyPts(blocks) {
+        if (blocks <= 0) return 0;
+        if (blocks === 1) return 1;
+        if (blocks === 2) return 2;
+        return 3;
+      }
+
+      function calcScreenPenalty(hours) {
+        return hours > 2 ? 1 : 0;
+      }
+
+      function round1(n) {
+        return Math.round(n * 10) / 10;
+      }
+
+      function calcDayStats(day) {
+        let earned = 0;
+        CORE_HABITS.forEach(h => { if (day[h.id]) earned += h.pts; });
+        earned += calcStudyPts(day.studyBlocks);
+        earned += day.customDone.length;
+
+        const screenPenalty = calcScreenPenalty(day.screenHours);
+        const slipPenalty = day.slip ? 1 : 0;
+        const penalty = screenPenalty + slipPenalty;
+        return {
+          earned: round1(earned),
+          penalty: round1(penalty),
+          net: round1(earned - penalty),
+          screenPenalty,
+          slipPenalty
+        };
+      }
+
+      function renderDayChips() {
+        const container = document.getElementById('day-chips');
+        container.innerHTML = '';
+        weekData.forEach((day, idx) => {
+          const active = idx === selectedDayIdx;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('data-component-id', active ? 'chip-filter-selected' : 'chip-filter');
+          btn.setAttribute('data-component-type', 'chip');
+          btn.setAttribute('data-component-variant', 'filter');
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change'
+            : 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container';
+          btn.innerHTML = `<span data-design-text-token="label-md">${day.short}</span>`;
+          btn.addEventListener('click', () => {
+            selectedDayIdx = idx;
+            renderAll();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderCoreHabits() {
+        const day = weekData[selectedDayIdx];
+        const grid = document.getElementById('core-habits-grid');
+        grid.innerHTML = '';
+        CORE_HABITS.forEach(h => {
+          const done = !!day[h.id];
+          const card = document.createElement('div');
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('aria-pressed', done ? 'true' : 'false');
+          card.setAttribute('data-component-id', 'card-interactive-2');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'interactive');
+          card.className = done
+            ? 'bg-light-surface-container-lowest border border-success rounded-md p-4 flex items-center justify-between gap-3 cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary'
+            : 'bg-light-surface-container-low border border-light-outline-variant rounded-md p-4 flex items-center justify-between gap-3 cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary';
+
+          card.innerHTML = `
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-md flex items-center justify-center ${done ? 'bg-success-container text-on-success-container' : 'bg-light-surface-container-highest text-light-on-surface-variant'}">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true" ${done ? 'style="font-variation-settings: \'FILL\' 1;"' : ''}>${done ? 'check_circle' : h.icon}</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">${h.label}</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">${h.desc}</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md px-2.5 py-1 rounded-full tabular-nums ${done ? 'bg-success-container text-on-success-container' : 'bg-light-surface-container-highest text-light-on-surface-variant'}" data-design-text-token="mono-md">+${h.pts} pt</span>
+          `;
+
+          const toggle = () => {
+            day[h.id] = !day[h.id];
+            renderAll();
+          };
+          card.addEventListener('click', toggle);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggle();
+            }
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      function renderCustomHabits() {
+        const day = weekData[selectedDayIdx];
+        const list = document.getElementById('custom-habits-list');
+        list.innerHTML = '';
+        customHabits.forEach(ch => {
+          const active = day.customDone.includes(ch.id);
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+          chip.className = active
+            ? 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-success-container border border-success text-on-success-container font-label text-label-md transition-colors duration-state-change ease-state-change'
+            : 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container';
+          chip.innerHTML = `
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">${active ? 'check_circle' : 'radio_button_unchecked'}</span>
+            <span data-design-text-token="label-md">${ch.label} (+1 pt)</span>
+          `;
+          chip.addEventListener('click', () => {
+            if (active) {
+              day.customDone = day.customDone.filter(id => id !== ch.id);
+            } else {
+              day.customDone.push(ch.id);
+            }
+            renderAll();
+          });
+          list.appendChild(chip);
+        });
+      }
+
+      function renderSteppersAndPenalties() {
+        const day = weekData[selectedDayIdx];
+        const stats = calcDayStats(day);
+
+        // Study stepper
+        const studyInput = document.getElementById('study-blocks-input');
+        studyInput.value = day.studyBlocks;
+        document.getElementById('study-dec').disabled = day.studyBlocks <= 0;
+        document.getElementById('study-inc').disabled = day.studyBlocks >= 3;
+        const stPts = calcStudyPts(day.studyBlocks);
+        document.getElementById('study-pts-badge').textContent = `+${stPts} pt${stPts === 1 ? '' : 's'}`;
+
+        // Study hero card
+        document.getElementById('hero-study-hours').textContent = `${day.studyBlocks * 2}h / 6h`;
+        const segs = document.getElementById('study-bar-segments').children;
+        for (let i = 0; i < 3; i++) {
+          segs[i].className = i < day.studyBlocks
+            ? 'h-2.5 rounded-full bg-light-secondary'
+            : 'h-2.5 rounded-full bg-light-surface-container-highest';
+        }
+
+        // Screen time stepper
+        const screenInput = document.getElementById('screen-hours-input');
+        screenInput.value = day.screenHours;
+        document.getElementById('screen-dec').disabled = day.screenHours <= 0;
+        document.getElementById('screen-inc').disabled = day.screenHours >= 12;
+        const sp = stats.screenPenalty;
+        const spBadge = document.getElementById('screen-penalty-badge');
+        spBadge.textContent = sp === 0 ? '0 pts' : `-${sp} pt${sp === 1 ? '' : 's'}`;
+        spBadge.className = sp === 0
+          ? 'font-mono text-mono-md px-3 py-1 rounded-full bg-success-container text-on-success-container tabular-nums'
+          : 'font-mono text-mono-md px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container tabular-nums';
+
+        // Screen tier buttons
+        const tierBtns = document.getElementById('screen-tiers').querySelectorAll('button');
+        const activeTierIdx = day.screenHours <= 2 ? 0 : day.screenHours <= 4 ? 1 : day.screenHours <= 6 ? 2 : 3;
+        tierBtns.forEach((b, idx) => {
+          const isSelected = idx === activeTierIdx;
+          if (idx === 0 && isSelected) {
+            b.className = 'px-2 py-1.5 rounded bg-success-container border border-success font-label text-label-md text-on-success-container';
+          } else if (isSelected) {
+            b.className = 'px-2 py-1.5 rounded bg-light-error-container border border-light-error font-label text-label-md text-light-on-error-container';
+          } else {
+            b.className = 'px-2 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container';
+          }
+        });
+
+        // Self-control toggle
+        const scCard = document.getElementById('self-control-toggle');
+        const scBadge = document.getElementById('self-control-badge');
+        const scIcon = document.getElementById('self-control-icon-box');
+        scCard.setAttribute('aria-pressed', day.slip ? 'true' : 'false');
+        if (day.slip) {
+          scCard.className = 'bg-light-error-container border border-light-error rounded-md p-4 flex items-center justify-between gap-4 cursor-pointer transition-colors duration-state-change ease-state-change';
+          scBadge.textContent = '-1 pt';
+          scBadge.className = 'font-mono text-mono-md px-3 py-1 rounded-full bg-light-error text-light-on-error tabular-nums';
+          scIcon.className = 'w-10 h-10 rounded-md bg-light-error text-light-on-error flex items-center justify-center';
+        } else {
+          scCard.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-center justify-between gap-4 cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low';
+          scBadge.textContent = '0 pts';
+          scBadge.className = 'font-mono text-mono-md px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant tabular-nums';
+          scIcon.className = 'w-10 h-10 rounded-md bg-light-surface-container text-light-on-surface-variant flex items-center justify-center';
+        }
+
+        // Subtotals & Hero
+        document.getElementById('selected-day-label').textContent = day.full;
+        document.getElementById('positive-subtotal').textContent = `+${stats.earned} pts`;
+        document.getElementById('negative-subtotal').textContent = stats.penalty === 0 ? '0 pts' : `-${stats.penalty} pt${stats.penalty === 1 ? '' : 's'}`;
+
+        const heroNet = document.getElementById('hero-net-score');
+        heroNet.textContent = stats.net >= 0 ? `+${stats.net}` : `${stats.net}`;
+        heroNet.className = stats.net >= 4
+          ? 'font-mono text-display-lg text-success tabular-nums'
+          : stats.net >= 1
+            ? 'font-mono text-display-lg text-light-primary tabular-nums'
+            : 'font-mono text-display-lg text-light-error tabular-nums';
+
+        document.getElementById('hero-earned').textContent = `+${stats.earned} earned`;
+        document.getElementById('hero-penalty').textContent = stats.penalty === 0 ? '0 penalty' : `-${stats.penalty} penalty`;
+        document.getElementById('hero-verdict-pill').textContent =
+          stats.net >= 6 ? 'Crushing it today' : stats.net >= 3 ? 'Solid momentum' : 'Needs a reset';
+      }
+
+      function renderWeeklyAnalytics() {
+        const allStats = weekData.map(calcDayStats);
+        const totalNet = round1(allStats.reduce((sum, s) => sum + s.net, 0));
+        const avgNet = (totalNet / 7).toFixed(1);
+        const greenDays = allStats.filter(s => s.net >= 4).length;
+
+        document.getElementById('weekly-total-score').textContent = totalNet;
+        document.getElementById('weekly-avg-badge').textContent = `Avg ${totalNet >= 0 ? '+' : ''}${avgNet}/day`;
+        document.getElementById('weekly-status-badge').textContent = greenDays >= 5 ? 'Sahi ja rahe ho!' : greenDays >= 3 ? 'Keep pushing!' : 'Focus needed';
+        document.getElementById('verdict-headline').textContent = `Strong week—${greenDays} of 7 days in the green`;
+
+        // Bar chart
+        const chart = document.getElementById('weekly-bar-chart');
+        chart.innerHTML = '';
+        weekData.forEach((day, idx) => {
+          const st = allStats[idx];
+          const pct = Math.max(8, Math.min(100, Math.round((Math.max(0, st.net) / 10) * 100)));
+          const isSelected = idx === selectedDayIdx;
+          const col = document.createElement('button');
+          col.type = 'button';
+          col.className = 'flex flex-col items-center justify-end gap-1.5 h-full group focus:outline-none';
+          const barColor = st.net >= 5 ? 'bg-success' : st.net >= 2 ? 'bg-light-primary' : 'bg-light-error';
+          col.innerHTML = `
+            <span class="font-mono text-label-md tabular-nums ${isSelected ? 'text-light-on-surface font-bold' : 'text-light-on-surface-variant'}">${st.net >= 0 ? '+' + st.net : st.net}</span>
+            <div class="w-full max-w-[28px] rounded-t ${barColor} ${isSelected ? 'ring-2 ring-light-on-surface ring-offset-1' : 'opacity-85 group-hover:opacity-100'}" style="height: ${pct}%;"></div>
+            <span class="font-label text-label-md ${isSelected ? 'text-light-primary font-bold' : 'text-light-on-surface-variant'}">${day.short === 'Today' ? 'Thu' : day.short}</span>
+          `;
+          col.addEventListener('click', () => {
+            selectedDayIdx = idx;
+            renderAll();
+          });
+          chart.appendChild(col);
+        });
+
+        // Habit matrix
+        const matrix = document.getElementById('habit-matrix');
+        matrix.innerHTML = '';
+        const rows = [
+          { name: 'Wake Up', check: d => d.wake, type: 'pos' },
+          { name: 'Fresh Up', check: d => d.fresh, type: 'pos' },
+          { name: 'Study (4h+)', check: d => d.studyBlocks >= 2, type: 'pos' },
+          { name: 'Gym', check: d => d.gym, type: 'pos' },
+          { name: 'Jaldi Sona', check: d => d.sleep, type: 'pos' },
+          { name: 'Screen Penalty', check: d => calcScreenPenalty(d.screenHours) > 0, type: 'neg' }
+        ];
+
+        rows.forEach(r => {
+          const rowEl = document.createElement('div');
+          rowEl.className = 'flex items-center justify-between gap-3';
+          const cells = weekData.map(d => {
+            const hit = r.check(d);
+            const cls = r.type === 'pos'
+              ? (hit ? 'bg-success' : 'bg-light-surface-container-highest')
+              : (hit ? 'bg-light-error' : 'bg-light-surface-container-low border border-light-outline-variant');
+            return `<span class="w-5 h-5 rounded-sm ${cls} inline-block" title="${d.short}"></span>`;
+          }).join('');
+          rowEl.innerHTML = `
+            <span class="font-body text-body-md text-light-on-surface w-28">${r.name}</span>
+            <div class="flex items-center gap-1.5">${cells}</div>
+          `;
+          matrix.appendChild(rowEl);
+        });
+      }
+
+      function renderAll() {
+        renderDayChips();
+        renderCoreHabits();
+        renderCustomHabits();
+        renderSteppersAndPenalties();
+        renderWeeklyAnalytics();
+      }
+
+      // Wire controls
+      document.getElementById('study-dec').addEventListener('click', () => {
+        const d = weekData[selectedDayIdx];
+        if (d.studyBlocks > 0) { d.studyBlocks--; renderAll(); }
+      });
+      document.getElementById('study-inc').addEventListener('click', () => {
+        const d = weekData[selectedDayIdx];
+        if (d.studyBlocks < 3) { d.studyBlocks++; renderAll(); }
+      });
+      document.getElementById('study-blocks-input').addEventListener('change', (e) => {
+        const val = Math.max(0, Math.min(3, parseInt(e.target.value, 10) || 0));
+        weekData[selectedDayIdx].studyBlocks = val;
+        renderAll();
+      });
+
+      document.getElementById('screen-dec').addEventListener('click', () => {
+        const d = weekData[selectedDayIdx];
+        if (d.screenHours > 0) { d.screenHours--; renderAll(); }
+      });
+      document.getElementById('screen-inc').addEventListener('click', () => {
+        const d = weekData[selectedDayIdx];
+        if (d.screenHours < 12) { d.screenHours++; renderAll(); }
+      });
+      document.getElementById('screen-hours-input').addEventListener('change', (e) => {
+        const val = Math.max(0, Math.min(12, parseInt(e.target.value, 10) || 0));
+        weekData[selectedDayIdx].screenHours = val;
+        renderAll();
+      });
+
+      document.getElementById('screen-tiers').querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          weekData[selectedDayIdx].screenHours = parseInt(btn.getAttribute('data-tier'), 10);
+          renderAll();
+        });
+      });
+
+      const scToggle = document.getElementById('self-control-toggle');
+      const toggleSlip = () => {
+        weekData[selectedDayIdx].slip = !weekData[selectedDayIdx].slip;
+        renderAll();
+      };
+      scToggle.addEventListener('click', toggleSlip);
+      scToggle.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleSlip(); }
+      });
+
+      document.getElementById('add-custom-habit-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('custom-habit-input');
+        const label = input.value.trim();
+        if (!label) return;
+        const id = 'custom_' + Date.now();
+        customHabits.push({ id, label, pts: 1 });
+        weekData[selectedDayIdx].customDone.push(id);
+        input.value = '';
+        renderAll();
+      });
+
+      document.getElementById('reset-day-btn').addEventListener('click', () => {
+        const d = weekData[selectedDayIdx];
+        d.wake = false; d.fresh = false; d.gym = false; d.sleep = false;
+        d.studyBlocks = 0; d.screenHours = 0; d.slip = false; d.customDone = [];
+        document.getElementById('save-feedback').textContent = 'Day cleared. Ready to log fresh.';
+        renderAll();
+      });
+
+      document.getElementById('save-day-btn').addEventListener('click', () => {
+        const st = calcDayStats(weekData[selectedDayIdx]);
+        document.getElementById('save-feedback').textContent =
+          `Saved ${weekData[selectedDayIdx].short}: ${st.net >= 0 ? '+' + st.net : st.net} net points.`;
+      });
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "Sankalp — Student Habit & Point Tracker",
+  "description": "Daily and weekly student habit tracker with point scoring, study session logging, screen-time penalties, daily check-ins, and UPI self-rewards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
