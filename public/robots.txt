@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://supreme-habit-tracker-4g1h.vercel.app/sitemap.xml
