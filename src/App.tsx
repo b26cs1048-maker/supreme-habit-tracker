@@ -3,7 +3,11 @@ import { AppHeader } from './components/AppHeader';
 import { DailyCheckinView } from './components/DailyCheckinView';
 import { HabitDashboard } from './components/HabitDashboard';
 import { UpiRewardsView } from './components/UpiRewardsView';
-import { calcStreakDays } from './data/initialData';
+import {
+  calcCurrentStreak,
+  calcMonthConsistency,
+  getTodayKey,
+} from './data/initialData';
 import { useSankalpStore } from './hooks/useSankalpStore';
 import type { NavTab } from './types/habit';
 
@@ -36,10 +40,14 @@ export default function App() {
     }
     ogUrl.content = canonicalUrl;
   }, [activeTab]);
+
   const {
     state,
-    setSelectedDayIdx,
+    getRecord,
+    setSelectedDate,
     toggleCoreHabit,
+    setPersonalHabitName,
+    togglePersonalHabit,
     setStudyBlocks,
     setScreenHours,
     toggleSelfControlSlip,
@@ -47,15 +55,19 @@ export default function App() {
     toggleCustomHabit,
     removeCustomHabit,
     resetDay,
-    saveDayCheckin,
     setDayNotes,
+    saveDayCheckin,
     markDayLogged,
-    setMonthlyPct,
     updateUpiAccount,
     claimMonthlyPayout,
+    getLoggedDatesSorted,
   } = useSankalpStore();
 
-  const streakDays = calcStreakDays(state.weekData);
+  const todayKey = getTodayKey();
+  const streakDays = calcCurrentStreak(state.recordsByDate, todayKey);
+  const monthSummary = calcMonthConsistency(state.recordsByDate, state.selectedDate);
+  const selectedDayRecord = getRecord(state.selectedDate);
+  const loggedHistory = getLoggedDatesSorted();
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased">
@@ -67,11 +79,15 @@ export default function App() {
 
       {activeTab === 'dashboard' && (
         <HabitDashboard
-          weekData={state.weekData}
+          selectedDate={state.selectedDate}
+          personalHabitName={state.personalHabitName}
           customHabits={state.customHabits}
-          selectedDayIdx={state.selectedDayIdx}
-          onSelectDay={setSelectedDayIdx}
+          getRecord={getRecord}
+          loggedHistory={loggedHistory}
+          onSelectDate={setSelectedDate}
           onToggleCoreHabit={toggleCoreHabit}
+          onSetPersonalHabitName={setPersonalHabitName}
+          onTogglePersonalHabit={togglePersonalHabit}
           onSetStudyBlocks={setStudyBlocks}
           onSetScreenHours={setScreenHours}
           onToggleSelfControlSlip={toggleSelfControlSlip}
@@ -85,9 +101,14 @@ export default function App() {
 
       {activeTab === 'checkin' && (
         <DailyCheckinView
-          day={state.weekData[state.selectedDayIdx]}
+          selectedDate={state.selectedDate}
+          day={selectedDayRecord}
+          personalHabitName={state.personalHabitName}
           customHabits={state.customHabits}
+          onSelectDate={setSelectedDate}
           onToggleCoreHabit={toggleCoreHabit}
+          onSetPersonalHabitName={setPersonalHabitName}
+          onTogglePersonalHabit={togglePersonalHabit}
           onSetStudyBlocks={setStudyBlocks}
           onSetScreenHours={setScreenHours}
           onToggleSelfControlSlip={toggleSelfControlSlip}
@@ -102,12 +123,11 @@ export default function App() {
 
       {activeTab === 'rewards' && (
         <UpiRewardsView
-          monthlyPct={state.monthlyPct}
+          monthSummary={monthSummary}
           upiHandle={state.upiHandle}
           upiProvider={state.upiProvider}
-          upiVerifyLabel={state.upiVerifyLabel}
+          upiVerified={state.upiVerified}
           payoutHistory={state.payoutHistory}
-          onSetMonthlyPct={setMonthlyPct}
           onUpdateUpiAccount={updateUpiAccount}
           onClaimPayout={claimMonthlyPayout}
         />

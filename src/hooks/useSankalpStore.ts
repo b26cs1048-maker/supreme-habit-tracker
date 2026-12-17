@@ -1,82 +1,59 @@
 import { useEffect, useState } from 'react';
-import { INITIAL_STATE } from '../data/initialData';
+import {
+  createEmptyDayRecord,
+  createInitialState,
+  getTodayKey,
+  parseDateKey,
+} from '../data/initialData';
 import type {
   CoreHabitId,
   DayRecord,
-  EnergyMood,
   MonthlyPayoutRecord,
-  RedemptionRecord,
-  RewardItem,
   SankalpState,
   UpiProvider,
 } from '../types/habit';
 
-const STORAGE_KEY = 'sankalp_habit_tracker_v1';
+// v2 uses real calendar dates (YYYY-MM-DD) and starts cleanly at 0 points
+const STORAGE_KEY = 'sankalp_habit_tracker_v2';
 
 function loadInitialState(): SankalpState {
+  const fallback = createInitialState();
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return INITIAL_STATE;
+    if (!raw) return fallback;
     const parsed = JSON.parse(raw) as Partial<SankalpState>;
-    if (!Array.isArray(parsed.weekData) || parsed.weekData.length !== 7) {
-      return INITIAL_STATE;
+
+    const recordsByDate: Record<string, DayRecord> = {};
+    if (parsed.recordsByDate && typeof parsed.recordsByDate === 'object') {
+      for (const [k, v] of Object.entries(parsed.recordsByDate)) {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(k) && v && typeof v === 'object') {
+          recordsByDate[k] = {
+            ...createEmptyDayRecord(k),
+            ...v,
+            dateKey: k,
+          };
+        }
+      }
     }
+
     return {
-      weekData: parsed.weekData.map((d, i) => ({
-        ...INITIAL_STATE.weekData[i],
-        ...d,
-        studyNote:
-          typeof d.studyNote === 'string'
-            ? d.studyNote
-            : INITIAL_STATE.weekData[i].studyNote,
-        reflectionNote:
-          typeof d.reflectionNote === 'string'
-            ? d.reflectionNote
-            : INITIAL_STATE.weekData[i].reflectionNote,
-      })),
+      recordsByDate,
+      selectedDate: getTodayKey(), // Always open on today's real date
+      personalHabitName:
+        typeof parsed.personalHabitName === 'string' ? parsed.personalHabitName : '',
       customHabits: Array.isArray(parsed.customHabits) ? parsed.customHabits : [],
-      selectedDayIdx:
-        typeof parsed.selectedDayIdx === 'number' &&
-        parsed.selectedDayIdx >= 0 &&
-        parsed.selectedDayIdx < parsed.weekData.length
-          ? parsed.selectedDayIdx
-          : 6,
-      upiHandle:
-        typeof parsed.upiHandle === 'string' && parsed.upiHandle !== 'student.savings@upi'
-          ? parsed.upiHandle
-          : INITIAL_STATE.upiHandle,
+      upiHandle: typeof parsed.upiHandle === 'string' ? parsed.upiHandle : '',
       upiProvider:
         parsed.upiProvider === 'PhonePe' ||
         parsed.upiProvider === 'Paytm' ||
         parsed.upiProvider === 'Other UPI'
           ? parsed.upiProvider
-          : INITIAL_STATE.upiProvider,
-      upiVerifyLabel:
-        typeof parsed.upiVerifyLabel === 'string'
-          ? parsed.upiVerifyLabel
-          : INITIAL_STATE.upiVerifyLabel,
-      monthlyPct:
-        typeof parsed.monthlyPct === 'number' &&
-        parsed.monthlyPct >= 0 &&
-        parsed.monthlyPct <= 100
-          ? parsed.monthlyPct
-          : INITIAL_STATE.monthlyPct,
-      payoutHistory:
-        Array.isArray(parsed.payoutHistory) && parsed.payoutHistory.length > 0
-          ? parsed.payoutHistory
-          : INITIAL_STATE.payoutHistory,
-      rupeesPerPoint:
-        typeof parsed.rupeesPerPoint === 'number' && parsed.rupeesPerPoint > 0
-          ? parsed.rupeesPerPoint
-          : INITIAL_STATE.rupeesPerPoint,
-      rewards:
-        Array.isArray(parsed.rewards) && parsed.rewards.length > 0
-          ? parsed.rewards
-          : INITIAL_STATE.rewards,
-      redemptions: Array.isArray(parsed.redemptions) ? parsed.redemptions : INITIAL_STATE.redemptions,
+          : 'PhonePe',
+      upiVerified: Boolean(parsed.upiVerified),
+      payoutHistory: Array.isArray(parsed.payoutHistory) ? parsed.payoutHistory : [],
     };
   } catch {
-    return INITIAL_STATE;
+    return fallback;
   }
 }
 
@@ -91,50 +68,118 @@ export function useSankalpStore() {
     }
   }, [state]);
 
-  const setSelectedDayIdx = (idx: number) => {
-    setState((prev) => ({ ...prev, selectedDayIdx: idx }));
+  const getRecord = (dateKey: string): DayRecord => {
+    const existing = state.recordsByDate[dateKey];
+    if (existing) {
+      return {
+        ...existing,
+        personalHabitName: existing.personalHabitName || state.personalHabitName,
+      };
+    }
+    return createEmptyDayRecord(dateKey, state.personalHabitName);
   };
 
-  const updateDay = (idx: number, updater: (day: DayRecord) => DayRecord) => {
-    setState((prev) => ({
-      ...prev,
-      weekData: prev.weekData.map((d, i) => (i === idx ? updater(d) : d)),
+  const setSelectedDate = (dateKey: string) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return;
+    setState((prev) => ({ ...prev, selectedDate: dateKey }));
+  };
+
+  const updateDay = (dateKey: string, updater: (day: DayRecord) => DayRecord) => {
+    setState((prev) => {
+      const base =
+        prev.recordsByDate[dateKey] ??
+        createEmptyDayRecord(dateKey, prev.personalHabitName);
+      const next = updater({
+        ...base,
+        personalHabitName: base.personalHabitName || prev.personalHabitName,
+      });
+      return {
+        ...prev,
+        recordsByDate: {
+          ...prev.recordsByDate,
+          [dateKey]: {
+            ...next,
+            dateKey,
+            updatedAt: new Date().toISOString(),
+          },
+        },
+      };
+    });
+  };
+
+  const toggleCoreHabit = (habitId: CoreHabitId, dateKey = state.selectedDate) => {
+    updateDay(dateKey, (d) => ({ ...d, [habitId]: !d[habitId] }));
+  };
+
+  const setPersonalHabitName = (name: string, dateKey = state.selectedDate) => {
+    setState((prev) => {
+      const existing = prev.recordsByDate[dateKey];
+      const nextRecords = existing
+        ? {
+            ...prev.recordsByDate,
+            [dateKey]: {
+              ...existing,
+              personalHabitName: name,
+              updatedAt: new Date().toISOString(),
+            },
+          }
+        : prev.recordsByDate;
+
+      return {
+        ...prev,
+        personalHabitName: name,
+        recordsByDate: nextRecords,
+      };
+    });
+  };
+
+  const togglePersonalHabit = (dateKey = state.selectedDate) => {
+    updateDay(dateKey, (d) => ({
+      ...d,
+      personalHabitDone: !d.personalHabitDone,
+      personalHabitName: d.personalHabitName || state.personalHabitName,
     }));
   };
 
-  const toggleCoreHabit = (habitId: CoreHabitId, dayIdx = state.selectedDayIdx) => {
-    updateDay(dayIdx, (d) => ({ ...d, [habitId]: !d[habitId] }));
-  };
-
-  const setStudyBlocks = (blocks: number, dayIdx = state.selectedDayIdx) => {
+  const setStudyBlocks = (blocks: number, dateKey = state.selectedDate) => {
     const clamped = Math.max(0, Math.min(3, Math.round(blocks)));
-    updateDay(dayIdx, (d) => ({ ...d, studyBlocks: clamped }));
+    updateDay(dateKey, (d) => ({ ...d, studyBlocks: clamped }));
   };
 
-  const setScreenHours = (hours: number, dayIdx = state.selectedDayIdx) => {
+  const setScreenHours = (hours: number, dateKey = state.selectedDate) => {
     const clamped = Math.max(0, Math.min(12, Math.round(hours)));
-    updateDay(dayIdx, (d) => ({ ...d, screenHours: clamped }));
+    updateDay(dateKey, (d) => ({ ...d, screenHours: clamped }));
   };
 
-  const toggleSelfControlSlip = (dayIdx = state.selectedDayIdx) => {
-    updateDay(dayIdx, (d) => ({ ...d, slip: !d.slip }));
+  const toggleSelfControlSlip = (dateKey = state.selectedDate) => {
+    updateDay(dateKey, (d) => ({ ...d, slip: !d.slip }));
   };
 
-  const addCustomHabit = (label: string, dayIdx = state.selectedDayIdx) => {
+  const addCustomHabit = (label: string, dateKey = state.selectedDate) => {
     const trimmed = label.trim();
     if (!trimmed) return;
     const id = `custom_${Date.now()}`;
-    setState((prev) => ({
-      ...prev,
-      customHabits: [...prev.customHabits, { id, label: trimmed, pts: 1 }],
-      weekData: prev.weekData.map((d, i) =>
-        i === dayIdx ? { ...d, customDone: [...d.customDone, id] } : d
-      ),
-    }));
+    setState((prev) => {
+      const base =
+        prev.recordsByDate[dateKey] ??
+        createEmptyDayRecord(dateKey, prev.personalHabitName);
+      return {
+        ...prev,
+        customHabits: [...prev.customHabits, { id, label: trimmed, pts: 1 }],
+        recordsByDate: {
+          ...prev.recordsByDate,
+          [dateKey]: {
+            ...base,
+            customDone: [...base.customDone, id],
+            updatedAt: new Date().toISOString(),
+          },
+        },
+      };
+    });
   };
 
-  const toggleCustomHabit = (habitId: string, dayIdx = state.selectedDayIdx) => {
-    updateDay(dayIdx, (d) => {
+  const toggleCustomHabit = (habitId: string, dateKey = state.selectedDate) => {
+    updateDay(dateKey, (d) => {
       const exists = d.customDone.includes(habitId);
       return {
         ...d,
@@ -146,51 +191,37 @@ export function useSankalpStore() {
   };
 
   const removeCustomHabit = (habitId: string) => {
+    setState((prev) => {
+      const updatedRecords: Record<string, DayRecord> = {};
+      for (const [k, rec] of Object.entries(prev.recordsByDate)) {
+        updatedRecords[k] = {
+          ...rec,
+          customDone: rec.customDone.filter((id) => id !== habitId),
+        };
+      }
+      return {
+        ...prev,
+        customHabits: prev.customHabits.filter((h) => h.id !== habitId),
+        recordsByDate: updatedRecords,
+      };
+    });
+  };
+
+  const resetDay = (dateKey = state.selectedDate) => {
     setState((prev) => ({
       ...prev,
-      customHabits: prev.customHabits.filter((h) => h.id !== habitId),
-      weekData: prev.weekData.map((d) => ({
-        ...d,
-        customDone: d.customDone.filter((id) => id !== habitId),
-      })),
-    }));
-  };
-
-  const resetDay = (dayIdx = state.selectedDayIdx) => {
-    updateDay(dayIdx, (d) => ({
-      ...d,
-      wake: false,
-      fresh: false,
-      gym: false,
-      sleep: false,
-      readNew: false,
-      bookRead: false,
-      studyBlocks: 0,
-      screenHours: 0,
-      slip: false,
-      customDone: [],
-      checkedIn: false,
-    }));
-  };
-
-  const saveDayCheckin = (
-    payload: { studyNote: string; reflectionNote: string; mood?: EnergyMood },
-    dayIdx = state.selectedDayIdx
-  ) => {
-    updateDay(dayIdx, (d) => ({
-      ...d,
-      mood: payload.mood ?? d.mood,
-      studyNote: payload.studyNote,
-      reflectionNote: payload.reflectionNote,
-      checkedIn: true,
+      recordsByDate: {
+        ...prev.recordsByDate,
+        [dateKey]: createEmptyDayRecord(dateKey, prev.personalHabitName),
+      },
     }));
   };
 
   const setDayNotes = (
     payload: { studyNote?: string; reflectionNote?: string },
-    dayIdx = state.selectedDayIdx
+    dateKey = state.selectedDate
   ) => {
-    updateDay(dayIdx, (d) => ({
+    updateDay(dateKey, (d) => ({
       ...d,
       studyNote: payload.studyNote !== undefined ? payload.studyNote : d.studyNote,
       reflectionNote:
@@ -198,63 +229,20 @@ export function useSankalpStore() {
     }));
   };
 
-  const markDayLogged = (dayIdx = state.selectedDayIdx) => {
-    updateDay(dayIdx, (d) => ({ ...d, checkedIn: true }));
-  };
-
-  const updateRewardSettings = (upiHandle: string, rupeesPerPoint: number) => {
-    setState((prev) => ({
-      ...prev,
-      upiHandle: upiHandle.trim() || prev.upiHandle,
-      rupeesPerPoint: Math.max(1, Math.min(500, Math.round(rupeesPerPoint) || 10)),
+  const saveDayCheckin = (
+    payload: { studyNote: string; reflectionNote: string },
+    dateKey = state.selectedDate
+  ) => {
+    updateDay(dateKey, (d) => ({
+      ...d,
+      studyNote: payload.studyNote,
+      reflectionNote: payload.reflectionNote,
+      checkedIn: true,
     }));
   };
 
-  const addCustomReward = (reward: Omit<RewardItem, 'id'>) => {
-    const newReward: RewardItem = {
-      ...reward,
-      id: `rew_${Date.now()}`,
-    };
-    setState((prev) => ({
-      ...prev,
-      rewards: [...prev.rewards, newReward],
-    }));
-  };
-
-  const redeemReward = (reward: RewardItem): RedemptionRecord => {
-    const now = new Date();
-    const formatted = now.toLocaleString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      hour: 'numeric',
-      minute: '2-digit',
-    });
-    const record: RedemptionRecord = {
-      id: `red_${Date.now()}`,
-      rewardId: reward.id,
-      title: reward.title,
-      pointsSpent: reward.pointsCost,
-      rupeeValue: reward.pointsCost * state.rupeesPerPoint,
-      upiHandle: state.upiHandle,
-      redeemedAt: formatted,
-    };
-    setState((prev) => ({
-      ...prev,
-      redemptions: [record, ...prev.redemptions],
-    }));
-    return record;
-  };
-
-  const undoRedemption = (redemptionId: string) => {
-    setState((prev) => ({
-      ...prev,
-      redemptions: prev.redemptions.filter((r) => r.id !== redemptionId),
-    }));
-  };
-
-  const setMonthlyPct = (pct: number) => {
-    const clamped = Math.max(0, Math.min(100, Math.round(pct)));
-    setState((prev) => ({ ...prev, monthlyPct: clamped }));
+  const markDayLogged = (dateKey = state.selectedDate) => {
+    updateDay(dateKey, (d) => ({ ...d, checkedIn: true }));
   };
 
   const updateUpiAccount = (upiHandle: string, provider: UpiProvider) => {
@@ -264,35 +252,54 @@ export function useSankalpStore() {
       ...prev,
       upiHandle: trimmed,
       upiProvider: provider,
-      upiVerifyLabel: `Verified: ${trimmed} (${provider})`,
+      upiVerified: true,
     }));
   };
 
-  const claimMonthlyPayout = (pct: number, amount: number): MonthlyPayoutRecord => {
+  const claimMonthlyPayout = (
+    monthKey: string,
+    monthLabel: string,
+    pct: number,
+    amount: number
+  ): MonthlyPayoutRecord => {
+    const nowLabel = new Date().toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
     const newRecord: MonthlyPayoutRecord = {
-      id: `pay_dec_2026_${Date.now()}`,
-      monthLabel: 'December 2026',
+      id: `pay_${monthKey}_${Date.now()}`,
+      monthKey,
+      monthLabel,
       pct,
       upiHandle: state.upiHandle,
       amount,
       status: 'queued',
+      claimedAt: nowLabel,
     };
     setState((prev) => {
-      const withoutPrevDec = prev.payoutHistory.filter(
-        (p) => p.monthLabel !== 'December 2026'
-      );
+      const filtered = prev.payoutHistory.filter((p) => p.monthKey !== monthKey);
       return {
         ...prev,
-        payoutHistory: [newRecord, ...withoutPrevDec],
+        payoutHistory: [newRecord, ...filtered],
       };
     });
     return newRecord;
   };
 
+  const getLoggedDatesSorted = (): DayRecord[] => {
+    return Object.values(state.recordsByDate).sort((a, b) =>
+      parseDateKey(b.dateKey).getTime() - parseDateKey(a.dateKey).getTime()
+    );
+  };
+
   return {
     state,
-    setSelectedDayIdx,
+    getRecord,
+    setSelectedDate,
     toggleCoreHabit,
+    setPersonalHabitName,
+    togglePersonalHabit,
     setStudyBlocks,
     setScreenHours,
     toggleSelfControlSlip,
@@ -300,15 +307,11 @@ export function useSankalpStore() {
     toggleCustomHabit,
     removeCustomHabit,
     resetDay,
-    saveDayCheckin,
     setDayNotes,
+    saveDayCheckin,
     markDayLogged,
-    setMonthlyPct,
     updateUpiAccount,
     claimMonthlyPayout,
-    updateRewardSettings,
-    addCustomReward,
-    redeemReward,
-    undoRedemption,
+    getLoggedDatesSorted,
   };
 }

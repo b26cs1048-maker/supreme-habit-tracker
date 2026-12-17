@@ -8,7 +8,7 @@ export type CoreHabitId =
 
 export type NavTab = 'dashboard' | 'checkin' | 'rewards';
 
-export type EnergyMood = 'locked_in' | 'steady' | 'distracted' | 'tired';
+export type UpiProvider = 'PhonePe' | 'Paytm' | 'Other UPI';
 
 export interface CoreHabitDef {
   id: CoreHabitId;
@@ -25,26 +25,23 @@ export interface CustomHabit {
 }
 
 export interface DayRecord {
-  key: string;
-  short: string;
-  chartLabel: string;
-  full: string;
+  dateKey: string; // YYYY-MM-DD (local calendar date)
   wake: boolean;
   fresh: boolean;
   gym: boolean;
   sleep: boolean;
   readNew: boolean;
   bookRead: boolean;
-  studyBlocks: number;
-  screenHours: number;
+  personalHabitDone: boolean;
+  personalHabitName: string; // Snapshot of the chosen +1 pt habit on this date
+  studyBlocks: number; // 0..3 (each block = 2h = +1 pt)
+  screenHours: number; // 0..12
   slip: boolean;
   customDone: string[];
-  mood: EnergyMood;
   studyNote: string;
   reflectionNote: string;
-  winNote: string;
-  improveNote: string;
   checkedIn: boolean;
+  updatedAt?: string;
 }
 
 export interface DayStats {
@@ -54,48 +51,27 @@ export interface DayStats {
   studyPts: number;
   screenPenalty: number;
   slipPenalty: number;
+  hasActivity: boolean;
 }
-
-export interface RewardItem {
-  id: string;
-  title: string;
-  desc: string;
-  pointsCost: number;
-  icon: string;
-  category: string;
-}
-
-export interface RedemptionRecord {
-  id: string;
-  rewardId: string;
-  title: string;
-  pointsSpent: number;
-  rupeeValue: number;
-  upiHandle: string;
-  redeemedAt: string;
-}
-
-export type UpiProvider = 'PhonePe' | 'Paytm' | 'Other UPI';
 
 export interface MonthlyPayoutRecord {
   id: string;
+  monthKey: string; // YYYY-MM
   monthLabel: string;
   pct: number;
   upiHandle: string;
   amount: number;
   status: 'settled' | 'queued';
+  claimedAt: string;
 }
 
 export interface SankalpState {
-  weekData: DayRecord[];
+  recordsByDate: Record<string, DayRecord>;
+  selectedDate: string; // YYYY-MM-DD
+  personalHabitName: string; // Default name for the user's +1 pt personal choice habit
   customHabits: CustomHabit[];
-  selectedDayIdx: number;
   upiHandle: string;
   upiProvider: UpiProvider;
-  upiVerifyLabel: string;
-  monthlyPct: number;
+  upiVerified: boolean;
   payoutHistory: MonthlyPayoutRecord[];
-  rupeesPerPoint: number;
-  rewards: RewardItem[];
-  redemptions: RedemptionRecord[];
 }

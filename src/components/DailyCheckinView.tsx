@@ -1,11 +1,23 @@
 import { useState, type FormEvent } from 'react';
-import { calcDayStats } from '../data/initialData';
+import {
+  DEFAULT_PERSONAL_HABIT_PLACEHOLDER,
+  addDays,
+  calcDayStats,
+  formatFullDate,
+  formatShortDate,
+  getTodayKey,
+} from '../data/initialData';
 import type { CoreHabitDef, CoreHabitId, CustomHabit, DayRecord } from '../types/habit';
 
 interface DailyCheckinViewProps {
+  selectedDate: string;
   day: DayRecord;
+  personalHabitName: string;
   customHabits: CustomHabit[];
+  onSelectDate: (dateKey: string) => void;
   onToggleCoreHabit: (habitId: CoreHabitId) => void;
+  onSetPersonalHabitName: (name: string) => void;
+  onTogglePersonalHabit: () => void;
   onSetStudyBlocks: (blocks: number) => void;
   onSetScreenHours: (hours: number) => void;
   onToggleSelfControlSlip: () => void;
@@ -29,10 +41,22 @@ const EVENING_DEFS: CoreHabitDef[] = [
   { id: 'bookRead', label: 'Book Reading', desc: '20+ pages daily', pts: 1, icon: 'menu_book' },
 ];
 
+const SCREEN_TIER_CARDS = [
+  { idx: 0, hours: 2, label: '0–2 Hours', penText: '0 pts', pen: 0 },
+  { idx: 1, hours: 3, label: '2–4 Hours', penText: '-1 pt', pen: 1 },
+  { idx: 2, hours: 5, label: '4–6 Hours', penText: '-2 pts', pen: 2 },
+  { idx: 3, hours: 7, label: '6+ Hours', penText: '-3 pts', pen: 3 },
+];
+
 export function DailyCheckinView({
+  selectedDate,
   day,
+  personalHabitName,
   customHabits,
+  onSelectDate,
   onToggleCoreHabit,
+  onSetPersonalHabitName,
+  onTogglePersonalHabit,
   onSetStudyBlocks,
   onSetScreenHours,
   onToggleSelfControlSlip,
@@ -44,23 +68,29 @@ export function DailyCheckinView({
   onSaveCheckin,
 }: DailyCheckinViewProps) {
   const [newHabitText, setNewHabitText] = useState('');
-  const [statusMessage, setStatusMessage] = useState("Ready to lock in Thursday's check-in.");
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
+  const todayKey = getTodayKey();
   const stats = calcDayStats(day);
+  const displayPersonalName = day.personalHabitName || personalHabitName;
 
   const morningPts = (day.wake ? 1 : 0) + (day.fresh ? 1 : 0);
+  const personalPts = day.personalHabitDone ? 1 : 0;
   const customPts = day.customDone.length;
   const eveningPts =
     (day.gym ? 1 : 0) +
     (day.sleep ? 1 : 0) +
     (day.readNew ? 1 : 0) +
     (day.bookRead ? 1 : 0) +
+    personalPts +
     customPts;
 
-  const isOverScreen = day.screenHours > 2;
+  const activeTierIdx =
+    day.screenHours <= 2 ? 0 : day.screenHours <= 4 ? 1 : day.screenHours <= 6 ? 2 : 3;
 
-  const netColorClass =
-    stats.net >= 4
+  const netColorClass = !stats.hasActivity
+    ? 'text-light-on-surface'
+    : stats.net >= 4
       ? 'text-success'
       : stats.net >= 1
         ? 'text-light-primary'
@@ -76,7 +106,7 @@ export function DailyCheckinView({
 
   const handleClearForm = () => {
     onResetDay();
-    setStatusMessage('Form cleared.');
+    setStatusMessage(`Cleared ${formatShortDate(selectedDate)}.`);
   };
 
   const handleSave = () => {
@@ -84,8 +114,10 @@ export function DailyCheckinView({
       studyNote: day.studyNote,
       reflectionNote: day.reflectionNote,
     });
-    const formattedNet = stats.net >= 0 ? `+${stats.net}` : `${stats.net}`;
-    setStatusMessage(`Daily check-in saved (${formattedNet} net pts).`);
+    const formattedNet = stats.net > 0 ? `+${stats.net}` : `${stats.net}`;
+    setStatusMessage(
+      `Check-in saved for ${formatShortDate(selectedDate)} (${formattedNet} net pts).`
+    );
   };
 
   const renderToggleCard = (def: CoreHabitDef) => {
@@ -141,6 +173,75 @@ export function DailyCheckinView({
 
   return (
     <main className="flex-1 max-w-4xl w-full mx-auto px-6 py-6 flex flex-col gap-6">
+      {/* Date Navigation Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            aria-label="Previous day"
+            onClick={() => {
+              onSelectDate(addDays(selectedDate, -1));
+              setStatusMessage(null);
+            }}
+            className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              chevron_left
+            </span>
+          </button>
+          <span className="font-label text-label-lg text-light-on-surface">
+            {formatFullDate(selectedDate, todayKey)}
+          </span>
+          <button
+            type="button"
+            aria-label="Next day"
+            disabled={selectedDate >= todayKey}
+            onClick={() => {
+              onSelectDate(addDays(selectedDate, 1));
+              setStatusMessage(null);
+            }}
+            className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              chevron_right
+            </span>
+          </button>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[8px] bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">
+            <span className="material-symbols-outlined text-body-lg text-light-on-surface-variant" aria-hidden="true">
+              calendar_month
+            </span>
+            <input
+              type="date"
+              value={selectedDate}
+              max={todayKey}
+              aria-label="Pick check-in date"
+              onChange={(e) => {
+                if (e.target.value) {
+                  onSelectDate(e.target.value);
+                  setStatusMessage(null);
+                }
+              }}
+              className="bg-transparent border-0 p-0 font-mono text-label-md text-light-on-surface focus:outline-none focus:ring-0 cursor-pointer"
+            />
+          </label>
+          {selectedDate !== todayKey && (
+            <button
+              type="button"
+              onClick={() => {
+                onSelectDate(todayKey);
+                setStatusMessage(null);
+              }}
+              className="px-3 py-1.5 rounded-[8px] bg-light-surface-variant text-light-on-surface-variant font-label text-label-md hover:bg-light-primary hover:text-light-on-primary cursor-pointer"
+            >
+              Today
+            </button>
+          )}
+        </div>
+      </div>
+
       {/* Live Check-in Score Banner */}
       <section
         aria-label="Live check-in score"
@@ -148,7 +249,7 @@ export function DailyCheckinView({
       >
         <div className="flex flex-col gap-1">
           <span className="font-label text-label-md text-light-on-surface-variant">
-            Today&apos;s Running Total
+            {selectedDate === todayKey ? "Today's Running Total" : `${formatShortDate(selectedDate)} Score`}
           </span>
           <h2 className="font-headline text-headline-md text-light-on-surface">
             Record every win and stay honest
@@ -166,7 +267,7 @@ export function DailyCheckinView({
           </div>
           <div className="text-right pl-4 border-l border-light-outline-variant">
             <div className={`font-mono text-display-lg tabular-nums ${netColorClass}`}>
-              {stats.net >= 0 ? `+${stats.net}` : stats.net}
+              {stats.net > 0 ? `+${stats.net}` : stats.net}
             </div>
             <span className="font-label text-label-md text-light-on-surface-variant">
               out of 10 pts
@@ -272,7 +373,7 @@ export function DailyCheckinView({
             htmlFor="study-note"
             className="font-label text-label-md text-light-on-surface-variant"
           >
-            What did you study today? (optional)
+            What did you study on {formatShortDate(selectedDate)}? (optional)
           </label>
           <input
             type="text"
@@ -286,7 +387,7 @@ export function DailyCheckinView({
         </div>
       </section>
 
-      {/* Step 3: Health, Sleep & Bonus Habits */}
+      {/* Step 3: Health, Sleep, Personal Choice & Extra Bonus Habits */}
       <section
         aria-label="Health, sleep, and custom habits"
         className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4"
@@ -298,10 +399,10 @@ export function DailyCheckinView({
             </span>
             <div>
               <h2 className="font-headline text-title-lg text-light-on-surface">
-                Health, Sleep &amp; Bonus Habits
+                Health, Sleep &amp; Your Choice Habit
               </h2>
               <p className="font-body text-body-md text-light-on-surface-variant">
-                Gym, Jaldi Sona, and your custom +1 pt habits.
+                Gym, Jaldi Sona, Reading, plus your personal 10th-point habit.
               </p>
             </div>
           </div>
@@ -314,9 +415,71 @@ export function DailyCheckinView({
           {EVENING_DEFS.map(renderToggleCard)}
         </div>
 
+        {/* 10th Point Personal Choice Habit */}
+        <div
+          className={
+            day.personalHabitDone
+              ? 'bg-light-surface-container-lowest border border-success rounded-md p-4 flex flex-col gap-3'
+              : 'bg-light-surface-container-low border border-light-outline-variant rounded-md p-4 flex flex-col gap-3'
+          }
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div
+                className={
+                  day.personalHabitDone
+                    ? 'w-9 h-9 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0'
+                    : 'w-9 h-9 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0'
+                }
+              >
+                <span
+                  className={`material-symbols-outlined text-title-md ${
+                    day.personalHabitDone ? 'icon-filled' : ''
+                  }`}
+                  aria-hidden="true"
+                >
+                  {day.personalHabitDone ? 'check_circle' : 'star'}
+                </span>
+              </div>
+              <div>
+                <div className="font-body text-title-md text-light-on-surface">
+                  Your Choice Habit (10th Point Slot)
+                </div>
+                <div className="font-body text-body-md text-light-on-surface-variant">
+                  Write your own habit name and mark done (+1 pt).
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              aria-pressed={day.personalHabitDone}
+              onClick={onTogglePersonalHabit}
+              className={
+                day.personalHabitDone
+                  ? 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[8px] bg-success text-on-success font-label text-label-md whitespace-nowrap cursor-pointer'
+                  : 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[8px] bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container whitespace-nowrap cursor-pointer'
+              }
+            >
+              <span>{day.personalHabitDone ? 'Done (+1 pt)' : 'Mark Done (+1 pt)'}</span>
+            </button>
+          </div>
+
+          <input
+            type="text"
+            value={displayPersonalName}
+            onChange={(e) => onSetPersonalHabitName(e.target.value)}
+            placeholder={DEFAULT_PERSONAL_HABIT_PLACEHOLDER}
+            aria-label="Your personal choice habit name"
+            maxLength={60}
+            className="w-full rounded-[8px] bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+          />
+        </div>
+
+        {/* Extra Bonus Habits */}
         <div className="pt-3 border-t border-light-outline-variant flex flex-col gap-3">
           <span className="font-label text-label-md text-light-on-surface-variant">
-            Custom Habits (+1 pt each)
+            Extra Bonus Habits (+1 pt each)
           </span>
 
           {customHabits.length > 0 && (
@@ -367,8 +530,8 @@ export function DailyCheckinView({
               type="text"
               value={newHabitText}
               onChange={(e) => setNewHabitText(e.target.value)}
-              placeholder="Add another habit (e.g. 15m Meditation)"
-              aria-label="Add custom habit"
+              placeholder="Add another bonus habit (e.g. 15m Meditation)"
+              aria-label="Add extra bonus habit"
               maxLength={60}
               className="flex-1 min-w-[200px] rounded-[8px] bg-light-surface-container-low border border-light-outline-variant px-3.5 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary"
             />
@@ -413,40 +576,31 @@ export function DailyCheckinView({
 
         <div className="flex flex-col gap-2">
           <span className="font-label text-label-md text-light-on-surface">
-            Non-Study Screen Time Today
+            Non-Study Screen Time ({day.screenHours}h logged)
           </span>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <button
-              type="button"
-              aria-pressed={!isOverScreen}
-              onClick={() => onSetScreenHours(2)}
-              className={
-                !isOverScreen
+            {SCREEN_TIER_CARDS.map((tier) => {
+              const active = activeTierIdx === tier.idx;
+              const cls =
+                active && tier.pen === 0
                   ? 'rounded-md p-3 border border-success bg-success-container text-on-success-container text-left transition-colors duration-state-change cursor-pointer'
-                  : 'rounded-md p-3 border border-light-outline-variant bg-light-surface-container-low text-light-on-surface text-left hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer'
-              }
-            >
-              <div className="font-body text-title-md">0–2 Hours</div>
-              <div className="font-mono text-mono-md tabular-nums">0 pts</div>
-            </button>
+                  : active
+                    ? 'rounded-md p-3 border border-light-error bg-light-error-container text-light-on-error-container text-left transition-colors duration-state-change cursor-pointer'
+                    : 'rounded-md p-3 border border-light-outline-variant bg-light-surface-container-low text-light-on-surface text-left hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer';
 
-            <button
-              type="button"
-              aria-pressed={isOverScreen}
-              onClick={() => onSetScreenHours(3)}
-              className={
-                isOverScreen
-                  ? 'rounded-md p-3 border border-light-error bg-light-error-container text-light-on-error-container text-left transition-colors duration-state-change cursor-pointer'
-                  : 'rounded-md p-3 border border-light-outline-variant bg-light-surface-container-low text-light-on-surface text-left hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer'
-              }
-            >
-              <div className="font-body text-title-md">Over 2 Hours</div>
-              <div className="font-mono text-mono-md tabular-nums">
-                {isOverScreen && stats.screenPenalty > 1
-                  ? `-${stats.screenPenalty} pts`
-                  : '-1 pt'}
-              </div>
-            </button>
+              return (
+                <button
+                  key={tier.label}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => onSetScreenHours(tier.hours)}
+                  className={cls}
+                >
+                  <div className="font-body text-title-md">{tier.label}</div>
+                  <div className="font-mono text-mono-md tabular-nums">{tier.penText}</div>
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -511,7 +665,7 @@ export function DailyCheckinView({
 
           <footer className="flex flex-wrap items-center justify-between gap-3">
             <span className="font-body text-body-md text-light-on-surface-variant" role="status">
-              {statusMessage}
+              {statusMessage ?? `Ready to lock in ${formatShortDate(selectedDate)}'s check-in.`}
             </span>
             <div className="flex items-center gap-3">
               <button
